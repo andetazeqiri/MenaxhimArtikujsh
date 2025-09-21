@@ -1,0 +1,191 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArtikujManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+        x:Class="ArtikujManager.Views.SearchWindow"
+        x:DataType="vm:SearchWindowViewModel"
+        Title="Kërko Artikuj"
+        Width="1000"
+        Height="600"
+        WindowStartupLocation="CenterOwner">
+
+    <Design.DataContext>
+        <vm:SearchWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+       
+        <TextBlock Grid.Row="0" Text="Kërko Artikuj" 
+                   FontSize="20" FontWeight="Bold" 
+                   HorizontalAlignment="Center" 
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,5">
+                <TextBox Text="{Binding SearchTerm}" 
+                         Watermark="Shkruani termin për kërkim..."
+                         MinWidth="300"/>
+                <Button Content="Kërko" 
+                        Command="{Binding SearchCommand}"
+                        Background="Blue"
+                        Foreground="White"
+                        MinWidth="80"/>
+                <Button Content="Shfaq Të Gjithë" 
+                        Command="{Binding LoadAllCommand}"
+                        Background="Green"
+                        Foreground="White"
+                        MinWidth="120"/>
+            </StackPanel>
+            
+            <Border Background="White" 
+                    BorderBrush="Gray" 
+                    BorderThickness="1"
+                    MaxHeight="150"
+                    IsVisible="{Binding ShowSuggestions}">
+                <ScrollViewer>
+                    <ListBox ItemsSource="{Binding Suggestions}"
+                             SelectedItem="{Binding SelectedSuggestion}"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="10,5">
+                                    <TextBlock Text="{Binding}"/>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:pointerover">
+                                <Setter Property="Background" Value="#E3F2FD"/>
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="2">
+            <ListBox ItemsSource="{Binding Articles}"
+                     SelectedItem="{Binding SelectedArticle}"
+                     Background="White"
+                     BorderThickness="1"
+                     BorderBrush="Gray">
+                
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="0,0,0,1" 
+                                BorderBrush="LightGray" 
+                                Padding="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="200"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="120"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="100"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBlock Grid.Column="0" Text="{Binding Barkod}" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Emertimi}"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Njesia}"/>
+                                <TextBlock Grid.Column="3" Text="{Binding DataSkadencesFormatted}"/>
+                                <TextBlock Grid.Column="4" Text="{Binding CmimiFormatted}" Foreground="Green" FontWeight="SemiBold"/>
+                                <TextBlock Grid.Column="5" Text="{Binding Lloj}"/>
+                                <TextBlock Grid.Column="6" Text="{Binding KaTVSHText}"/>
+                                <TextBlock Grid.Column="7" Text="{Binding Tipi}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+                
+                <ListBox.Styles>
+                    <Style Selector="ListBox">
+                        <Setter Property="Template">
+                            <ControlTemplate>
+                                <StackPanel>
+                                    <Border Background="#E0E0E0" BorderThickness="1" BorderBrush="#999999" Padding="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="200"/>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="120"/>
+                                                <ColumnDefinition Width="100"/>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="100"/>
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <TextBlock Grid.Column="0" Text="Barkod" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="1" Text="Emërtimi" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="2" Text="Njësia" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="3" Text="Data Skadences" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="4" Text="Çmimi" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="5" Text="Lloj" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="6" Text="Ka TVSH" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                            <TextBlock Grid.Column="7" Text="Tipi" FontWeight="Bold" FontSize="14" Foreground="#333333"/>
+                                        </Grid>
+                                    </Border>
+                                    <ItemsPresenter/>
+                                </StackPanel>
+                            </ControlTemplate>
+                        </Setter>
+                    </Style>
+                    <Style Selector="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="0"/>
+                    </Style>
+                    <Style Selector="ListBoxItem:selected">
+                        <Setter Property="Background" Value="#E3F2FD"/>
+                    </Style>
+                    <Style Selector="ListBoxItem:pointerover">
+                        <Setter Property="Background" Value="#F5F5F5"/>
+                    </Style>
+                </ListBox.Styles>
+            </ListBox>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3" 
+                   Text="{Binding StatusMessage}"
+                   Foreground="{Binding StatusMessageColor}"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,10,0,0"
+                   IsVisible="{Binding HasStatusMessage}"/>
+
+        <StackPanel Grid.Row="3" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Spacing="10" 
+                    Margin="0,20,0,0">
+            <Button Content="Zgjidh" 
+                    Command="{Binding SelectCommand}"
+                    Background="Green"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+            <Button Content="Dil" 
+                    Command="{Binding CancelCommand}"
+                    Background="Gray"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+        </StackPanel>
+    </Grid>
+</Window>

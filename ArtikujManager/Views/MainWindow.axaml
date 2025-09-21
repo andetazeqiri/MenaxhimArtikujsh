@@ -1,0 +1,152 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ArtikujManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="650"
+        x:Class="ArtikujManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Menaxhimi i Artikujve - ArtikujManager"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <TextBlock Text="Menaxhimi i Artikujve" 
+                       FontSize="24" FontWeight="Bold" 
+                       HorizontalAlignment="Center"/>
+            <TextBlock Text="(Ndrysho Artikull)" 
+                       FontSize="16" FontWeight="SemiBold" 
+                       Foreground="Orange"
+                       HorizontalAlignment="Center"
+                       IsVisible="{Binding IsEditMode}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="15" MaxWidth="600">
+                
+                <StackPanel>
+                    <TextBlock Text="Barkod:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Barkod}" 
+                             Watermark="Shkruani barkodin e artikullit"
+                             MaxLength="20"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Emërtimi:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Emertimi}" 
+                             Watermark="Shkruani emërtimin e artikullit"
+                             MaxLength="100"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Njësia:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox Text="{Binding Njesia}" 
+                             Watermark="Shkruani njësinë (p.sh. Cope, Kg, Litra)"
+                             MaxLength="20"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Data e Skadences:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <DatePicker SelectedDate="{Binding DataSkadences}"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Çmimi:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <NumericUpDown Value="{Binding Cmimi}" 
+                                   Minimum="0" 
+                                   Maximum="9999999"
+                                   Increment="0.01"
+                                   FormatString="0.00"
+                                   Watermark="0.00"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Lloj:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <RadioButton Content="Import (I)" 
+                                     IsChecked="{Binding IsImport}"
+                                     GroupName="LlojGroup"/>
+                        <RadioButton Content="Vendor (V)" 
+                                     IsChecked="{Binding IsVendor}"
+                                     GroupName="LlojGroup"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel>
+                    <CheckBox Content="Ka TVSH?" 
+                              IsChecked="{Binding KaTVSH}"
+                              FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Tipi:" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox SelectedItem="{Binding Tipi}" 
+                              ItemsSource="{Binding TipiOptions}"
+                              PlaceholderText="Zgjidh tipin e artikullit"/>
+                </StackPanel>
+
+                <TextBlock Text="{Binding StatusMessage}" 
+                           Foreground="{Binding StatusMessageColor}"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding HasStatusMessage}"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Spacing="15" 
+                    Margin="0,20,0,0">
+            
+            <Button Content="Ruaj" 
+                    Command="{Binding RuajCommand}"
+                    Background="Green"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+            
+            <Button Content="Kërko" 
+                    Command="{Binding KerkoCommand}"
+                    Background="Blue"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+            
+            <Button Content="Fshi" 
+                    Command="{Binding FshiCommand}"
+                    Background="Red"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+            
+            <Button Content="Pastro" 
+                    Command="{Binding PastroCommand}"
+                    Background="Orange"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+            
+            <Button Content="Dil" 
+                    Command="{Binding DilCommand}"
+                    Background="Gray"
+                    Foreground="White"
+                    MinWidth="100"
+                    Height="35"/>
+        </StackPanel>
+
+    </Grid>
+
+</Window>

@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="200"
+        x:Class="ArtikujManager.Views.ConfirmationDialog"
+        Title="Konfirmim"
+        WindowStartupLocation="CenterOwner"
+        CanResize="false"
+        Width="400"
+        Height="200"
+        ShowInTaskbar="false">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,15">
+            <TextBlock Text="⚠️" FontSize="24" VerticalAlignment="Center"/>
+            <TextBlock Text="Konfirmim" 
+                       FontSize="16" 
+                       FontWeight="Bold" 
+                       VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" 
+                   x:Name="MessageTextBlock"
+                   Text="A jeni i sigurt që doni të vazhdoni?"
+                   TextWrapping="Wrap"
+                   FontSize="14"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"/>
+
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Spacing="15" 
+                    Margin="0,15,0,0">
+            
+            <Button Content="Po" 
+                    x:Name="YesButton"
+                    Background="Green"
+                    Foreground="White"
+                    MinWidth="80"
+                    Height="35"
+                    Click="YesButton_Click"/>
+            
+            <Button Content="Jo" 
+                    x:Name="NoButton"
+                    Background="Red"
+                    Foreground="White"
+                    MinWidth="80"
+                    Height="35"
+                    Click="NoButton_Click"/>
+        </StackPanel>
+
+    </Grid>
+
+</Window>
